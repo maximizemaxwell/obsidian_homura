@@ -60,7 +60,7 @@ Compare the thin rule below this heading in Reading View, Live Preview and Sourc
 > Its icon and shaded background should remain visible.
 
 > [!example] Native example callout
-> Compare this with the academic `[!eg]` environment in [[Mathematics]].
+> Compare this with the academic `[!homura-eg]` environment in [[Mathematics]].
 
 ###### H6 — Review
 

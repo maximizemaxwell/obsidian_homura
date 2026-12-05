@@ -89,6 +89,6 @@ printf '%s\n' "homura"
 
 **Literal bold**, *literal italic* and ~~literal strikethrough~~.
 
-> [!def] [Def] A callout shown as source
+> [!homura-def] [Def] A callout shown as source
 > Its tokens belong to the fenced code block.
 ```

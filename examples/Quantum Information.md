@@ -1,6 +1,11 @@
+---
+cssclasses:
+  - homura-academic
+---
+
 # Quantum information and quantum chaos
 
-> [!def] [Def] Density operator
+> [!homura-def] [Def] Density operator
 > **A density operator satisfies $\rho\succeq 0$ and $\mathrm{Tr}\,\rho=1$.**
 >
 > A normalized pure state $\lvert\psi\rangle$ yields $\rho=\lvert\psi\rangle\langle\psi\rvert$.
@@ -15,7 +20,7 @@ $$
         \lvert 1\rangle\otimes\lvert 1\rangle\right).
 $$
 
-> [!calc] [Calc] Partial trace
+> [!homura-calc] [Calc] Partial trace
 > $$
 > \begin{aligned}
 >   \rho_A &= \mathrm{Tr}_B\!\left(\lvert\Phi^+\rangle\langle\Phi^+\rvert\right)\\
@@ -23,7 +28,7 @@ $$
 > \end{aligned}
 > $$
 
-> [!res] [Res] Entanglement entropy
+> [!homura-res] [Res] Entanglement entropy
 > **$\rho_A$ is maximally mixed.** Using base-two logarithms,
 > $$
 > S(\rho_A)=-\mathrm{Tr}(\rho_A\log_2\rho_A)
@@ -34,7 +39,7 @@ $$
 
 For Hermitian $H$, $W(t)=e^{iHt}We^{-iHt}$ and $[W(t),V]=W(t)V-VW(t)$.
 
-> [!not] [Not] Squared commutator
+> [!homura-not] [Not] Squared commutator
 > $$
 > C(t)=\mathrm{Tr}\!\left(\rho\, [W(t),V]^\dagger[W(t),V]\right).
 > $$

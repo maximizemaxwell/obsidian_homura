@@ -1,8 +1,13 @@
+---
+cssclasses:
+  - homura-academic
+---
+
 # Mathematical environments
 
 ## Foundations
 
-> [!def] [Def] Hilbert space
+> [!homura-def] [Def] Hilbert space
 > **A Hilbert space is a complete inner product space.** Completeness is with respect to the induced norm.
 >
 > An *inner product* determines the ==induced norm== $\lVert x\rVert=\sqrt{\langle x,x\rangle}$. Here is ~~a discarded convention~~ and `⟪x, y⟫`.
@@ -15,29 +20,29 @@
 >     return sum(abs(value) ** 2 for value in vector)
 > ```
 
-> [!ax] [Ax] Positivity
+> [!homura-ax] [Ax] Positivity
 > **$\langle x,x\rangle\geq 0$**, with equality exactly when $x=0$.
 
-> [!asm] [Asm] Finite dimension
+> [!homura-asm] [Asm] Finite dimension
 > *Assume* that $V$ has finite dimension $n$.
 
-> [!not] [Not] Operator adjoint
+> [!homura-not] [Not] Operator adjoint
 > Write $A^\dagger=\overline{A}^{\,\mathsf{T}}$.
 
-> [!conv] [Conv] Logarithms
+> [!homura-conv] [Conv] Logarithms
 > Unless specified, ==$\log$ is the natural logarithm==.
 
-> [!ex] [Ex] Tensor-product norm
+> [!homura-ex] [Ex] Tensor-product norm
 > Show that $\|x\otimes y\|=\|x\|\,\|y\|$ for simple tensors.
 
 ## Reasoning
 
-> [!pf] [Pf] Cauchy–Schwarz
+> [!homura-pf] [Pf] Cauchy–Schwarz
 > If $y=0$, the inequality holds. Otherwise choose $\lambda=\langle y,x\rangle/\|y\|^2$ and expand $\|x-\lambda y\|^2\ge 0$.
 >
 > □
 
-> [!der] [Der] Aligned equations
+> [!homura-der] [Der] Aligned equations
 > $$
 > \begin{aligned}
 > \langle x-\lambda y,x-\lambda y\rangle
@@ -47,28 +52,28 @@
 > \end{aligned}
 > $$
 
-> [!calc] [Calc] Complex matrix adjoint
+> [!homura-calc] [Calc] Complex matrix adjoint
 > $$
 > A=\begin{pmatrix} 1 & i \\ 2-i & 0 \end{pmatrix},
 > \qquad A^\dagger=\begin{pmatrix}1&2+i\\-i&0\end{pmatrix}.
 > $$
 
-> [!rmk] [Rmk] Equality
+> [!homura-rmk] [Rmk] Equality
 > Equality holds **exactly** for linearly dependent $x$ and $y$.
 
-> [!int] [Int] Projection
+> [!homura-int] [Int] Projection
 > The residual $x-\lambda y$ lies in the orthogonal complement of $y$.
 
-> [!eg] [Eg] Standard basis
+> [!homura-eg] [Eg] Standard basis
 > Let $e_1=(1,0)$ and $e_2=(0,1)$ in $\mathbb C^2$.
 
-> [!cex] [CEx] A nonpositive form
+> [!homura-cex] [CEx] A nonpositive form
 > The bilinear form $B(x,y)=-xy$ on $\mathbb R$ has $B(1,1)=-1$.
 
-> [!sol]- [Sol] Tensor-product norm
+> [!homura-sol]- [Sol] Tensor-product norm
 > Apply $\langle x\otimes y,x\otimes y\rangle=\langle x,x\rangle\langle y,y\rangle$ and take square roots.
 
-> [!exp] [Exp] A long expansion with summation and integration
+> [!homura-exp] [Exp] A long expansion with summation and integration
 > Narrow the pane and scroll the equation horizontally to its final term.
 >
 > $$
@@ -85,7 +90,7 @@
 
 ## Results
 
-> [!thm] [Thm] Cauchy–Schwarz inequality
+> [!homura-thm] [Thm] Cauchy–Schwarz inequality
 > **For all $x,y\in V$,**
 >
 > $$
@@ -94,29 +99,29 @@
 >
 > The bound depends only on the two norms.
 >
-> > [!rmk] [Rmk] Nested reasoning
+> > [!homura-rmk] [Rmk] Nested reasoning
 > > This remark uses its own semantic color.
 > >
 > > > [!tip] Native nested callout
 > > > Native title, background, and *ordinary emphasis* remain available.
 
-> [!lem] [Lem] Orthogonal decomposition
+> [!homura-lem] [Lem] Orthogonal decomposition
 > **$x=\lambda y + (x-\lambda y)$** when $y\ne0$ and $\lambda$ is chosen by projection.
 
-> [!prop] [Prop] Unitary operators
+> [!homura-prop] [Prop] Unitary operators
 > *Unitary operators preserve inner products.*
 
-> [!cor] [Cor] Expectation bound
+> [!homura-cor] [Cor] Expectation bound
 > **$|\langle \psi,A\psi\rangle|\leq\lVert A\psi\rVert$** for unit $\psi$.
 
-> [!clm] [Clm] Real expectation values
+> [!homura-clm] [Clm] Real expectation values
 > **Self-adjoint operators** have real expectation values.
 
-> [!conj] [Conj] Spectral statistics
+> [!homura-conj] [Conj] Spectral statistics
 > For this model, conjecture that the unfolded spacings approach the distribution of the symmetry class.
 
-> [!ans] [Ans] Tensor-product norm
+> [!homura-ans] [Ans] Tensor-product norm
 > **$\lVert x\otimes y\rVert=\lVert x\rVert\,\lVert y\rVert$.**
 
-> [!res] [Res] Summary
+> [!homura-res] [Res] Summary
 > ==Cauchy–Schwarz bounds every matrix element by a product of norms.==

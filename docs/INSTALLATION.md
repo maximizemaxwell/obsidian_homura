@@ -1,22 +1,34 @@
-# 설치 및 업데이트
+# Local installation
 
-## 스크립트 사용
-
-Arch Linux 또는 EndeavourOS에서 이 프로젝트 디렉터리를 연다. 빌드와 설치에 Bash, GNU Coreutils, util-linux의 `flock`을 사용한다.
+Use an existing Vault directory and run the scripts from the project root. The Linux scripts use Bash, GNU Coreutils, and util-linux `flock`.
 
 ```bash
 ./scripts/build.sh
 ./scripts/install.sh "$HOME/Documents/My Vault"
 ```
 
-Vault 경로는 이미 존재하는 디렉터리여야 한다. 스크립트는 필요하면 `.obsidian/themes/Homura/`를 만들고 `theme.css`와 `manifest.json`을 설치한다. 재실행하면 같은 두 파일을 업데이트한다. 기본 `.obsidian` 경로 또는 대상 파일이 심볼릭 링크인 Vault와 사용자 지정 환경설정 폴더를 쓰는 Vault는 수동 설치 절차를 사용한다.
+The installer creates `.obsidian/themes/Homura/` as needed and installs `theme.css` and `manifest.json` there. Run it again to update those files. The theme is enabled from **Settings → Appearance → Themes → Homura**. Restart Obsidian if a new manifest has not been picked up. Pick Light or Dark under **Base color scheme**. [Official local theme setup](https://docs.obsidian.md/themes/build)
 
-Obsidian의 **Settings → Appearance → Themes**에서 **Homura**를 선택한다. 목록에 테마가 아직 보이지 않으면 Obsidian을 다시 시작한다. **Base color scheme**에서 라이트와 다크를 고르고, **Settings → Editor → Readable line length**에서 850px 읽기 너비를 활성화한다.
+For a custom Vault configuration directory or an OS without the Linux installer tools, copy the two files manually to `themes/Homura/` under the Vault's configuration directory. No npm install is required for the build or for the theme.
 
-## 수동 설치 및 제거
+## Symlink a development checkout
 
-1. Vault의 현재 환경설정 폴더에서 `themes/Homura/`를 만든다. 기본 환경설정 폴더는 `.obsidian`이다.
-2. 이 프로젝트의 `theme.css`와 `manifest.json`을 해당 폴더에 복사한다.
-3. 제거하려면 Appearance에서 다른 테마를 선택한 뒤 Homura 폴더의 두 파일을 지운다. 폴더가 비어 있으면 폴더도 지울 수 있다.
+For a new linked installation, create the destination and link both files from the checkout. Replace the two sample paths with your checkout and Vault.
 
-글꼴은 운영체제에 설치된 이름으로 선택된다. 시스템에 STIX Two Text, Noto Serif KR 또는 Noto Serif CJK KR, Iosevka, Inter가 있으면 테마의 첫 번째 후보를 사용할 수 있다. 앱 Appearance에서 사용자 글꼴을 지정한 경우 그 설정이 우선한다. 기본 Statement 모드는 설치 직후 적용된다. [Obsidian 테마 제작·활성화 문서](https://docs.obsidian.md/Themes/App%20themes/Build%20a%20theme)
+```bash
+THEME="/path/to/homura-obsidian"
+VAULT="/path/to/My Vault"
+DEST="$VAULT/.obsidian/themes/Homura"
+
+mkdir -p "$DEST"
+ln -s "$THEME/theme.css" "$DEST/theme.css"
+ln -s "$THEME/manifest.json" "$DEST/manifest.json"
+```
+
+For an existing linked installation, run `"$THEME/scripts/build.sh"` to update the CSS. A build replaces the CSS at the same path, so both links remain in place. If Obsidian still shows cached styles or manifest data, reapply Homura or restart the app. The copy installer rejects existing symlink destinations, so use the build command for linked updates.
+
+## Appearance and removal
+
+Enable **Editor → Readable line length** to use the theme's widths. Obsidian uses your locally installed fonts and system alternatives. The optional `homura-academic` frontmatter class and Style Settings controls are explained separately. [Academic environments](ACADEMIC_ENVIRONMENTS.md) · [Compatibility](COMPATIBILITY.md)
+
+To remove Homura, select another theme and delete its two files from the Homura theme folder. Your notes and their Obsidian callout structure stay in the Vault.
