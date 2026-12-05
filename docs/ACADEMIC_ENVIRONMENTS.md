@@ -51,7 +51,7 @@ Use Obsidian's `> [!type]` syntax. The identifier selects the family and the bra
 | --- | --- |
 | Title only | The title. Prose and equations use the normal foreground. |
 | Statement (default) | The title, text explicitly marked with bold, italics, or highlight, and each display formula directly in the callout body. Plain prose and ordinary inline math stay neutral. |
-| Full block | The title, ordinary prose, table cells, marked statements, and equations. Heading levels remain distinct. Links, fenced code, embeds, and nested callouts keep their own styling. |
+| Full block | The title, ordinary prose, table data cells, marked statements, and equations. Headings, links, code, embeds, and nested callouts keep their own styling. |
 
 Statement requires no plugin. To switch modes with the optional Style Settings plugin, open **Style Settings → Homura → Academic highlighting**. CSS recognizes a primary display formula by its position directly under the callout body. In Statement mode, a display formula nested inside a list or separate blockquote does not count as a primary formula. [Style Settings reference](https://github.com/community-archive/obsidian-style-settings)
 
@@ -64,6 +64,6 @@ cssclasses:
 ---
 ```
 
-The layout changes typography and spacing for this note. The callouts also work in ordinary notes without the property. See the two examples side by side. [Academic Showcase](../examples/Academic%20Showcase.md) · [Markdown Showcase](../examples/Markdown%20Showcase.md)
+With **Readable line length** enabled, the layout widens the note from 780 px to 850 px. It increases line height from 1.75 to 1.85 and adds space for headings, paragraphs, display equations, and academic callouts. The callouts also work in ordinary notes without the property. [Academic Showcase](../examples/Academic%20Showcase.md) · [Markdown Showcase](../examples/Markdown%20Showcase.md)
 
 Version 0.2.0 reserves `homura-` callout identifiers. Short type IDs from the development prototype, such as `def`, remain valid custom callouts in Obsidian and use its normal fallback presentation. Existing notes are neither rewritten nor migrated. When Homura is disabled, Obsidian keeps the native custom callout content and a different Markdown reader may show the same content as a blockquote.

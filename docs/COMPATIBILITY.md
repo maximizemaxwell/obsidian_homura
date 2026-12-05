@@ -1,6 +1,6 @@
 # Compatibility
 
-The manifest targets Obsidian 1.10.6 or later. Homura is developed for desktop Obsidian on Linux. Academic body highlighting uses CSS `@scope` and requires a rendering engine that supports it. For desktop that means Chromium 118+ (for example, an Electron 28+ installer). On engines without it, the general theme and academic callout titles still have their styles. Mobile and the declared minimum app version have not been tested. [CSS engine support](https://developer.chrome.com/docs/css-ui/at-scope)
+The manifest declares Obsidian 1.10.6 as the minimum app version. Homura is developed for desktop Obsidian on Linux. Academic body highlighting uses CSS `@scope` and requires a rendering engine that supports it. For desktop that means Chromium 118+ (for example, an Electron 28+ installer). The general theme and academic callout title rules sit outside those scopes. Mobile and the declared minimum app version have not been tested. [CSS engine support](https://developer.chrome.com/docs/css-ui/at-scope)
 
 | Surface | Presentation |
 | --- | --- |
@@ -21,5 +21,6 @@ Copy the [examples folder](../examples/) into an isolated Vault, including both 
 3. In [Mathematics](../examples/Mathematics.md) and [Quantum Information](../examples/Quantum%20Information.md), review complex numbers, matrices, Dirac notation, tensor products, adjoints, sums, integrals, aligned equations, entropy, and commutators. Narrow a split pane in [Stress Test](../examples/Stress%20Test.md) and scroll the display math in both Reading View and Live Preview. Confirm equations remain aligned and both ends are reachable.
 4. Use the long line in [Lean and Typst](../examples/Lean%20and%20Typst.md) to check Reading View scrolling and the native editor's wrap and selection. Compare Korean IME composition, selection, cursor placement, Vim normal/insert/visual modes, and keyboard focus against the Default theme. Check the nine language fences for available token distinctions.
 5. Compare [Markdown Showcase](../examples/Markdown%20Showcase.md) and a note with `homura-academic`. Toggle **Readable line length** and verify each note's intended width, spacing, and behavior in a narrow split.
+6. Export the [Typography showcase](../examples/showcase/Typography.md) to PDF and check the prose, heading fonts, mathematical Unicode, and typeset equations.
 
-Local checks covered the generated CSS, installation into a temporary Vault, example structure, and 30 representative foreground/background pairs. The sandbox stopped Electron during Obsidian 1.15.1 startup, so rendered appearance, math scroll behavior, Mode and plugin interactions, and the input checklist remain unverified in Obsidian. The static contrast results are not an app-wide accessibility audit.
+The desktop screenshots document the appearance of the showcase notes in both palettes. The manual checklist covers editing, math scrolling, plugin interactions, typography in PDF export, and other behaviors that screenshots alone cannot verify. The static contrast test covers 30 representative foreground and background pairs.

@@ -1,4 +1,8 @@
-# Local installation
+# Installation
+
+Once Homura is listed in Community Themes, use **Settings → Appearance → Themes → Manage** in Obsidian to find and install it. For a manual release install, copy the two release assets, `theme.css` and `manifest.json`, into `.obsidian/themes/Homura/` in your vault and select **Homura** under **Settings → Appearance → Themes**. For a custom vault configuration directory, use its `themes/Homura/` subdirectory.
+
+## Install from a checkout
 
 Use an existing Vault directory and run the scripts from the project root. The Linux scripts use Bash, GNU Coreutils, and util-linux `flock`.
 
@@ -9,7 +13,7 @@ Use an existing Vault directory and run the scripts from the project root. The L
 
 The installer creates `.obsidian/themes/Homura/` as needed and installs `theme.css` and `manifest.json` there. Run it again to update those files. The theme is enabled from **Settings → Appearance → Themes → Homura**. Restart Obsidian if a new manifest has not been picked up. Pick Light or Dark under **Base color scheme**. [Official local theme setup](https://docs.obsidian.md/themes/build)
 
-For a custom Vault configuration directory or an OS without the Linux installer tools, copy the two files manually to `themes/Homura/` under the Vault's configuration directory. No npm install is required for the build or for the theme.
+The build and theme require no npm dependencies. The manual copy also works without the Linux installer tools.
 
 ## Symlink a development checkout
 

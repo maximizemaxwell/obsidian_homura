@@ -1,17 +1,39 @@
-# Future distribution
+# Publishing Homura
 
-The proposed public repository is `maximizemaxwell/obsidian-homura`, the theme name is **Homura**, the author in the manifest is **maximizemaxwell**, and the project carries the MIT license. The current local `origin` still points to the previously supplied `maximizemaxwell/obsidian_homura` address. Confirm the intended GitHub repository address before changing the remote.
+Homura's first public release is version `0.3.0`. The release repository is [maximizemaxwell/obsidian_homura](https://github.com/maximizemaxwell/obsidian_homura). The manifest identifies **maximizemaxwell** as the author, and the theme is distributed under the [MIT license](../LICENSE).
 
-## Before an approved release
+## Prepare the release
 
-1. Check **Homura** for conflicts in the current Obsidian Community directory and confirm ownership, attribution, and the MIT licensing of everything being shipped. The name must be unique. [Community themes directory](https://community.obsidian.md/themes) · [Manifest rules](https://docs.obsidian.md/manifest)
-2. Complete the [manual compatibility checks](COMPATIBILITY.md) and capture a real Obsidian screenshot, preferably 512×288, suitable for the directory. Save it in the source repository. The example attachments are test fixtures.
-3. Set the same unused `x.y.z` version in `manifest.json` and `package.json`, update the changelog, build `theme.css`, and commit the generated file. Run `./scripts/build.sh --check` and `python3 tests/check-contrast.py` locally.
-4. Once authorized to publish, confirm the intended public repository and default branch, publish the release commit there, and push the matching numeric tag, for example `0.2.0` with no `v` prefix. The version in this document is a development milestone. Use the first version that passes the publication checks.
-5. Open the resulting GitHub release and confirm that `manifest.json` and `theme.css` are attached as files. Obsidian resolves installation assets from the release whose tag matches the manifest on the default branch. [Submit your theme](https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme)
+1. Verify the public repository, its default branch, and the availability of the theme name. Review the screenshot and repository history for information intended to stay private. [Community Themes](https://community.obsidian.md/themes) · [Manifest rules](https://docs.obsidian.md/manifest) · [Developer policies](https://docs.obsidian.md/community-directory/developer-policies)
+2. Set the same unused `x.y.z` version in `manifest.json` and `package.json`. Update the changelog, run the build, and review the compatibility checklist for the app surfaces you intend to verify. [Changelog](../CHANGELOG.md) · [Compatibility checklist](COMPATIBILITY.md)
+3. Run the local checks from the repository root.
 
-The tag-triggered [release workflow](../.github/workflows/release.yml) validates the versions, checks the committed CSS against a fresh build, runs the palette regression check, and uses GitHub CLI to create the release from the existing tag. Its shell checks can be run locally without publishing. If a release already exists for the version, inspect it before retrying the workflow. [GitHub CLI release command](https://cli.github.com/manual/gh_release_create)
+   ```bash
+   ./scripts/build.sh
+   ./scripts/build.sh --check
+   python3 tests/check-contrast.py
+   ```
 
-## First directory submission
+4. Commit the release files, including the generated `theme.css`, and push the release commit to the public repository's default branch. From that commit, create and push the matching numeric tag.
 
-Once separately authorized to submit, sign in to the Obsidian Community directory with an Obsidian account, link GitHub, and add the theme. Provide the repository URL, owner, relative screenshot path, and both supported modes. Address the directory's review feedback before publishing the listing. Future published versions are picked up from GitHub after the initial listing. [Directory submission setup](https://docs.obsidian.md/community-directory/set-up-and-claim) · [Developer policies](https://docs.obsidian.md/community-directory/developer-policies)
+   ```bash
+   git tag 0.3.0
+   git push origin refs/tags/0.3.0
+   ```
+
+5. Check the GitHub Actions run and open the resulting release. Verify that `manifest.json` and `theme.css` appear as individual release assets. Obsidian reads the manifest from the default branch and downloads the theme assets from the release whose tag matches that manifest version. [Submit your theme](https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme)
+
+The [release workflow](../.github/workflows/release.yml) runs on numeric tag pushes. It verifies that both version files match the tag, checks the committed CSS against a fresh build, runs the contrast test, and asks GitHub CLI to publish the release with both files attached. If a release already exists for the tag, inspect its assets before retrying the workflow. [GitHub CLI release command](https://cli.github.com/manual/gh_release_create)
+
+## Submit to the Community Directory
+
+Sign in to the Obsidian Community Directory with an Obsidian account and connect the GitHub account that owns the repository. Open **Themes → Add theme** and enter the following details. [Directory setup](https://docs.obsidian.md/community-directory/set-up-and-claim)
+
+| Field | Value |
+| --- | --- |
+| GitHub repository URL | https://github.com/maximizemaxwell/obsidian_homura |
+| Owner | Your linked Community profile for `maximizemaxwell` |
+| Screenshot path | [`screenshots/screenshot.png`](../screenshots/screenshot.png) (512 × 288 px) |
+| Supported modes | Dark and Light |
+
+The directory reads **Homura** and version **0.3.0** from the default-branch manifest. Accept the developer policies and maintenance commitment, submit the theme, and resolve any automated review errors. Select **Publish** in the directory when the listing is ready. Subsequent updates use GitHub releases after the initial listing. [Submit your theme](https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme) · [Developer policies](https://docs.obsidian.md/community-directory/developer-policies)

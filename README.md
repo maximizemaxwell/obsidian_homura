@@ -1,40 +1,77 @@
 # Homura
 
-Homura is an Obsidian theme for everyday notes and academic work. It pairs a dark violet palette with a light rose palette, neutral Markdown emphasis, and local serif and monospaced fonts. You can use the complete general theme without academic notation, a special document layout, or any community plugin.
+Homura is an MIT-licensed Obsidian theme for everyday notes and academic writing. It pairs a dark violet palette with a light rose palette and adds optional academic callouts for definitions, proofs, theorems, and related material. The core theme uses local font stacks and works without community plugins.
 
-Homura styles the Markdown and interface Obsidian already renders. Optional `homura-*` callout types add academic colors using Obsidian's native callout syntax. Turning off Homura preserves the callout text and structure in Obsidian. Other Markdown applications may show these callouts as ordinary blockquotes.
+## Dark and Light
 
-## Install locally
+| Dark · Homura | Light · Madoka |
+| --- | --- |
+| [![Dark palette with violet headings and rose theorem text](screenshots/dark.png)](screenshots/dark.png) | [![Light palette with pale rose surfaces and dark text](screenshots/light.png)](screenshots/light.png) |
 
-Build the CSS and pass the path of an existing Vault to the installer.
+## Installation
 
-```bash
-./scripts/build.sh
-./scripts/install.sh "/path/to/My Vault"
-```
+Once Homura is listed in Community Themes, open **Settings → Appearance → Themes → Manage**, search for **Homura**, and install it. Choose **Dark** or **Light** under **Base color scheme**.
 
-Select **Homura** under **Settings → Appearance → Themes** and choose Light or Dark under **Base color scheme**. The manifest targets Obsidian 1.10.6 or later. Desktop academic highlighting requires a modern installer with Chromium 118 or later, such as an Electron 28 or newer installer. See the local and manual installation instructions. [Installation](docs/INSTALLATION.md) · [Compatibility](docs/COMPATIBILITY.md)
+For manual installation, copy the release's `manifest.json` and `theme.css` into `.obsidian/themes/Homura/` inside your vault, then select **Homura** under **Settings → Appearance → Themes**. The manifest declares Obsidian 1.10.6 as the minimum app version. The screenshots show desktop Obsidian. The minimum app version and mobile behavior have not been verified. [Installation and development setup](docs/INSTALLATION.md) · [Compatibility and manual checks](docs/COMPATIBILITY.md)
 
-## Optional academic tools
+## Academic environments
 
-Use Obsidian's native callout syntax. Violet identifies foundations, neutral text identifies reasoning, and rose identifies results.
+Use any of the 23 academic environments with Obsidian's native callout syntax. The `homura-*` identifier selects its academic family. The bracketed abbreviation in the title is optional text.
+
+| Family | Semantic color | Environments |
+| --- | --- | --- |
+| Foundation | Violet | Definition, Axiom, Assumption, Notation, Convention, Exercise |
+| Reasoning | Neutral | Proof, Derivation, Calculation, Remark, Intuition, Example, Counterexample, Solution, Explanation |
+| Result | Rose | Theorem, Lemma, Proposition, Corollary, Claim, Conjecture, Answer, Result |
 
 ```markdown
 > [!homura-def] [Def] Hilbert space
 > **A Hilbert space is a complete inner product space.**
 ```
 
-Statement mode colors the title, explicitly emphasized statements, and display equations directly inside the callout. The optional Style Settings plugin offers Title only and Full block. Add the `homura-academic` entry to a note's `cssclasses` property for wider, more generously spaced academic pages. [Academic environments](docs/ACADEMIC_ENVIRONMENTS.md)
+| Highlighting mode | Where the academic color applies |
+| --- | --- |
+| Title only | The callout title. |
+| Statement (default) | The title, bold, italic, or highlighted statements, and display equations directly in the callout body. Plain prose and ordinary inline math stay neutral. |
+| Full block | The title and body, including ordinary prose, table data cells, and equations. Headings, links, code, embeds, and nested callouts retain their own styling. |
 
-The [examples](examples/) include a general Markdown showcase, an academic showcase, mathematical and quantum notes, a Lean and Typst syntax sample, and compatibility and stress cases. Copy the whole examples folder into a test Vault to retain the links and attachments.
+Statement is active by default. The optional Style Settings plugin exposes all three modes under **Homura → Academic highlighting**. Academic body highlighting uses CSS `@scope`, which requires a supporting renderer such as Chromium 118 or later on desktop. [Callout identifiers and examples](docs/ACADEMIC_ENVIRONMENTS.md)
 
-## Develop
+[![Academic callouts with violet foundation, rose result, and neutral proof text](screenshots/academic.png)](screenshots/academic.png)
 
-Modify the CSS modules in `src/` and rebuild `theme.css`. The build uses Bash and GNU Coreutils. The installed CSS needs only local fonts and Obsidian's own rendering engine.
+## Markdown, mathematics, and code
+
+Everyday Markdown uses neutral bold, lavender italics, gold highlighting, muted strikethrough, violet internal links, and blue external links. Homura styles tables, list markers, and fenced code. It adds horizontal scrolling around wide display equations while MathJax handles typesetting. Code colors depend on the tokens supplied by Obsidian's renderer. [Color system and contrast checks](docs/COLOR_SYSTEM.md)
+
+| Markdown | Mathematics | Code |
+| --- | --- | --- |
+| [![Markdown tables, native callouts, and links](screenshots/markdown.png)](screenshots/markdown.png) | [![Display equations for quantum mechanics, entropy, and analysis](screenshots/mathematics.png)](screenshots/mathematics.png) | [![Python syntax colors in the showcase vault](screenshots/code.png)](screenshots/code.png) |
+
+## Typography and layout
+
+Headings and prose prefer locally installed **STIX Two Text**, followed by **Libertinus Serif**. Reading View, editor prose, and the print stylesheet also include **Noto Serif**, **Georgia**, and **Liberation Serif**. **STIX Two Math** is a fallback for directly typed mathematical characters when installed. Notes prefer **Iosevka** and **JetBrains Mono** for code, and the interface stack starts with **Inter** and **Pretendard**. [Font stacks and rendering details](docs/DESIGN.md)
+
+With Obsidian's **Readable line length** enabled, standard notes use a 780 px width. Add `homura-academic` to a note's `cssclasses` property for an 850 px layout with looser leading and more space around headings, paragraphs, display equations, and academic callouts. The callouts also work in standard notes.
+
+```yaml
+---
+cssclasses:
+  - homura-academic
+---
+```
+
+[![Korean prose, mathematical Unicode, and the heading hierarchy](screenshots/typography.png)](screenshots/typography.png)
+
+## Examples and development
+
+The [showcase notes](examples/showcase/) are the source material for the screenshots. Copy the full [examples folder](examples/) into a test vault to keep the examples and their local attachments together.
+
+Edit the CSS modules in `src/` and rebuild the bundled stylesheet with Bash and GNU Coreutils.
 
 ```bash
+./scripts/build.sh
 ./scripts/build.sh --check
 python3 tests/check-contrast.py
 ```
 
-Homura 0.2.0 is a development version. The CSS, release inputs, and representative color pairs have been checked locally. Actual Obsidian UI checks are listed in the compatibility guide. [Design](docs/DESIGN.md) · [Colors](docs/COLOR_SYSTEM.md) · [Publishing](docs/PUBLISHING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Changelog](CHANGELOG.md) · [Publishing guide](docs/PUBLISHING.md) · [MIT license](LICENSE)
