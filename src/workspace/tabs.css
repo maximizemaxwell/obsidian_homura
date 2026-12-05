@@ -1,0 +1,14 @@
+body {
+  --tab-container-background: var(--homura-background-secondary);
+  --tab-background-active: var(--homura-background-primary);
+  --tab-background-hover: var(--homura-accent-tint);
+  --tab-outline-color: var(--homura-border);
+  --tab-divider-color: var(--homura-border);
+  --tab-text-color: var(--homura-text-muted);
+  --tab-text-color-active: var(--homura-text-normal);
+  --tab-text-color-focused: var(--homura-text-muted);
+  --tab-text-color-focused-active: var(--homura-text-normal);
+  --tab-text-color-focused-active-current: var(--homura-accent);
+  --tab-text-color-focused-highlighted: var(--homura-accent);
+  --tab-stacked-shadow: none;
+}

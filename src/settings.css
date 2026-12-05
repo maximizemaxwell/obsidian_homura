@@ -1,0 +1,22 @@
+/* @settings
+name: Homura
+id: homura
+settings:
+  -
+    id: homura-academic-highlight
+    title: Academic highlighting
+    description: Choose how much of an academic callout uses its semantic color.
+    type: class-select
+    allowEmpty: false
+    default: homura-academic-statement
+    options:
+      -
+        label: Title only
+        value: homura-academic-title
+      -
+        label: Statement
+        value: homura-academic-statement
+      -
+        label: Full block
+        value: homura-academic-full
+*/

@@ -1,0 +1,29 @@
+body {
+  --blockquote-border-color: var(--homura-foundation);
+  --blockquote-border-thickness: 2px;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-content) {
+  --bold-color: var(--homura-emphasis);
+  --italic-color: var(--homura-italic);
+}
+
+.markdown-rendered :is(strong em, em strong),
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strong.cm-em:not(.cm-math, .cm-inline-code) {
+  color: var(--homura-markdown-bold, var(--bold-color));
+}
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-highlight:not(.cm-math, .cm-inline-code) {
+  color: var(--homura-markdown-highlight, var(--homura-highlight-ink));
+}
+
+.markdown-rendered :is(del, s),
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strikethrough:not(.cm-math, .cm-inline-code) {
+  color: var(--homura-markdown-strike, var(--homura-strike));
+}
+
+/* Math uses the local academic mode or the ordinary equation foreground. */
+.markdown-rendered :is(strong, em, mark, del, s) mjx-container {
+  color: var(--homura-math-ink, var(--text-normal));
+}

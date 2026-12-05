@@ -1,0 +1,35 @@
+body {
+  --list-marker-color: var(--homura-text-muted);
+  --list-bullet-size: 0.32em;
+  --list-indent-editing: 0.85em;
+}
+
+/* Obsidian inserts a collapsible bullet widget into rendered and CM6 lists. */
+.markdown-rendered ul ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .list-bullet::after {
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1px solid var(--list-marker-color);
+}
+
+.markdown-rendered ul ul ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3 .list-bullet::after {
+  width: 0.42em;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--list-marker-color);
+}
+
+/* Lists rendered without a bullet widget retain a native list marker. */
+.markdown-rendered ul:not(.has-list-bullet) {
+  list-style-type: disc;
+}
+
+.markdown-rendered ul ul:not(.has-list-bullet) {
+  list-style-type: circle;
+}
+
+.markdown-rendered ul ul ul:not(.has-list-bullet) > li::marker {
+  content: "–  ";
+}

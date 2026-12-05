@@ -1,0 +1,11 @@
+{
+  "name": "homura-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Academic CSS theme for Obsidian",
+  "license": "MIT",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "check": "bash scripts/build.sh --check"
+  }
+}

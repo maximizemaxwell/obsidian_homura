@@ -1,0 +1,19 @@
+body {
+  --link-color: var(--homura-accent);
+  --link-color-hover: var(--homura-accent-hover);
+  --link-external-color: var(--homura-blue);
+  --link-external-color-hover: color-mix(in srgb, var(--homura-blue) 84%, var(--homura-text-normal));
+  --link-unresolved-color: var(--homura-text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: currentColor;
+  --tag-color: var(--homura-accent);
+  --tag-color-hover: var(--homura-accent-hover);
+  --tag-background: transparent;
+  --tag-background-hover: var(--homura-accent-tint);
+  --tag-border-color: var(--homura-accent-border);
+  --tag-border-color-hover: var(--homura-accent);
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.12em;
+}

@@ -1,0 +1,9 @@
+body {
+  --graph-line: var(--homura-accent-border);
+  --graph-node: var(--homura-violet);
+  --graph-node-focused: var(--homura-rose);
+  --graph-node-tag: var(--homura-blue);
+  --graph-node-attachment: var(--homura-green);
+  --graph-node-unresolved: var(--homura-text-muted);
+  --graph-text: var(--homura-text-normal);
+}

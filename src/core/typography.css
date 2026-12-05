@@ -1,0 +1,19 @@
+body {
+  --homura-unicode-math: "STIX Two Math", "DejaVu Sans";
+  --homura-body-font: "STIX Two Text", "Libertinus Serif", "Noto Serif KR", "Noto Serif CJK KR", var(--homura-unicode-math), serif;
+  --homura-heading-font: "STIX Two Text", "Libertinus Serif", "Noto Serif KR", "Noto Serif CJK KR", serif;
+  --homura-mono-font: "Iosevka", "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", var(--homura-unicode-math), monospace;
+  --font-text-theme: var(--homura-body-font);
+  --font-monospace-theme: var(--homura-mono-font);
+  --font-interface-theme: "Inter", "Pretendard", "Noto Sans KR", sans-serif;
+  /* Obsidian writes its base text size inline and defaults to 16px. */
+  --homura-note-size: calc(var(--font-text-size, 16px) + 1px);
+  --font-preferred-size: var(--homura-note-size);
+  --line-height-normal: 1.75;
+  --line-height-tight: 1.35;
+  --homura-code-line-height: 1.55;
+}
+
+body.is-mobile {
+  --font-preferred-size: calc(var(--homura-note-size) * var(--preferred-text-scale, 1));
+}

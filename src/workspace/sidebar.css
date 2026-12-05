@@ -1,0 +1,13 @@
+body {
+  --nav-item-color: var(--homura-text-muted);
+  --nav-item-color-hover: var(--homura-text-normal);
+  --nav-item-color-active: var(--homura-accent);
+  --nav-item-color-highlighted: var(--homura-accent);
+  --nav-item-background-hover: var(--homura-accent-tint);
+  --nav-item-background-active: var(--homura-accent-tint);
+  --nav-item-background-selected: var(--homura-selection);
+  --nav-item-weight-active: 600;
+  --search-result-background: var(--homura-background-primary);
+  --search-icon-color: var(--homura-text-muted);
+  --search-clear-button-color: var(--homura-text-muted);
+}

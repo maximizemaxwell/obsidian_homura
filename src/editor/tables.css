@@ -1,0 +1,12 @@
+body {
+  --table-border-color: var(--homura-border);
+  --table-border-width: 1px;
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-header-border-color: var(--homura-border);
+  --table-header-background: var(--homura-background-secondary);
+  --table-header-color: var(--homura-text-normal);
+  --table-header-weight: 650;
+  --table-cell-vertical-alignment: baseline;
+  --table-line-height: 1.55;
+}

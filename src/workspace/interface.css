@@ -1,0 +1,30 @@
+body {
+  --checkbox-color: var(--homura-accent);
+  --checkbox-color-hover: var(--homura-accent-hover);
+  --checkbox-border-color: var(--homura-text-muted);
+  --checkbox-border-color-hover: var(--homura-accent);
+  --checkbox-marker-color: var(--homura-background-primary);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--homura-accent-border);
+  --scrollbar-active-thumb-bg: var(--homura-accent);
+  --status-bar-background: var(--homura-background-secondary);
+  --status-bar-border-color: var(--homura-border);
+  --status-bar-text-color: var(--homura-text-muted);
+  --modal-background: var(--homura-background-secondary);
+  --modal-sidebar-background: var(--homura-background-tertiary);
+  --modal-border-color: var(--homura-accent-border);
+  --modal-shadow: none;
+  --prompt-background: var(--homura-background-secondary);
+  --prompt-border-color: var(--homura-accent-border);
+  --prompt-backdrop-filter: none;
+  --tooltip-background: var(--homura-background-tertiary);
+  --tooltip-color: var(--homura-text-normal);
+  --tooltip-shadow: none;
+  --input-focus-border-color: var(--homura-accent);
+  --input-focus-outline: 1px solid var(--homura-accent);
+}
+
+body :is(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--homura-accent);
+  outline-offset: 2px;
+}

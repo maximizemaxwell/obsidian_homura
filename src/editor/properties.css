@@ -1,0 +1,11 @@
+body {
+  --metadata-background: var(--homura-background-primary);
+  --metadata-divider-color: var(--homura-border);
+  --metadata-divider-width: 1px;
+  --metadata-label-text-color: var(--homura-text-muted);
+  --metadata-label-text-color-hover: var(--homura-accent);
+  --metadata-input-text-color: var(--homura-text-normal);
+  --metadata-property-background-hover: var(--homura-accent-tint);
+  --metadata-property-background-active: var(--homura-accent-tint);
+  --metadata-divider-color-focus: var(--homura-accent);
+}

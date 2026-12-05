@@ -1,0 +1,58 @@
+body {
+  --code-background: var(--homura-code-surface);
+  --code-border-color: var(--homura-border);
+  --code-border-width: 1px;
+  --code-radius: 4px;
+  --code-size: 0.88em;
+  --code-white-space: pre;
+  --code-normal: var(--homura-text-normal);
+  --code-comment: var(--homura-syntax-comment);
+  --code-function: var(--homura-blue);
+  --code-important: var(--homura-rose);
+  --code-keyword: var(--homura-violet);
+  --code-operator: var(--homura-syntax-operator);
+  --code-property: var(--homura-blue);
+  --code-punctuation: var(--homura-syntax-operator);
+  --code-string: var(--homura-green);
+  --code-tag: var(--homura-violet);
+  --code-value: var(--homura-gold);
+}
+
+.markdown-rendered pre {
+  padding: 0.65em 0.8em;
+  overflow-x: auto;
+}
+
+.markdown-rendered pre,
+.markdown-rendered pre > code,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  --bold-color: inherit;
+  --italic-color: inherit;
+  line-height: var(--homura-code-line-height);
+}
+
+/* Fenced editor lines scroll with the native CodeMirror scroller. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
+  color: var(--homura-markdown-inline-code, var(--code-function));
+}
+
+.markdown-rendered pre .token:is(.class-name, .builtin, .type),
+.markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-type, .cm-builtin) {
+  color: var(--homura-syntax-type);
+}
+
+.markdown-rendered pre .token:is(.tactic, .important),
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-tactic {
+  color: var(--code-important);
+}
+
+.markdown-rendered pre .token:is(.error, .invalid),
+.markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-error, .cm-invalid) {
+  color: var(--text-error);
+}

@@ -1,0 +1,35 @@
+body {
+  --h1-color: var(--homura-heading-1);
+  --h2-color: var(--homura-heading-2);
+  --h3-color: var(--homura-heading-3);
+  --h4-color: var(--homura-heading-4);
+  --h5-color: var(--homura-heading-5);
+  --h6-color: var(--homura-heading-6);
+  --h1-size: 2em;
+  --h2-size: 1.65em;
+  --h3-size: 1.4em;
+  --h4-size: 1.2em;
+  --h5-size: 1.05em;
+  --h6-size: 1em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 500;
+  --h1-font: var(--homura-heading-font);
+  --h2-font: var(--homura-heading-font);
+  --h3-font: var(--homura-heading-font);
+  --h4-font: var(--homura-heading-font);
+  --h5-font: var(--homura-heading-font);
+  --h6-font: var(--homura-heading-font);
+}
+
+:is(.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1) {
+  border-block-end: 1px solid var(--background-modifier-border);
+  padding-block-end: 0.16em;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-formatting-header {
+  color: var(--text-muted);
+}

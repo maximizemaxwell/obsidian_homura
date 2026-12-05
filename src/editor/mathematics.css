@@ -1,0 +1,22 @@
+/* The MathJax wrapper scrolls while the expression retains its natural width. */
+.markdown-rendered .math-block,
+.markdown-source-view.mod-cm6 .math-block {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.markdown-rendered mjx-container[display="true"],
+.markdown-source-view.mod-cm6 .math-block > mjx-container {
+  display: block;
+  max-inline-size: 100%;
+  margin-block: var(--homura-math-spacing);
+  padding-block: 0.24em;
+  overflow-x: auto;
+}
+
+.markdown-rendered mjx-container[display="true"] > mjx-math,
+.markdown-source-view.mod-cm6 .math-block > mjx-container > mjx-math {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
