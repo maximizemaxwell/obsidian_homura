@@ -15,7 +15,7 @@ body {
   --code-punctuation: var(--homura-syntax-operator);
   --code-string: var(--homura-green);
   --code-tag: var(--homura-violet);
-  --code-value: var(--homura-gold);
+  --code-value: var(--homura-syntax-number);
 }
 
 .markdown-rendered pre {
@@ -26,8 +26,8 @@ body {
 .markdown-rendered pre,
 .markdown-rendered pre > code,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
-  --bold-color: inherit;
-  --italic-color: inherit;
+  --bold-color: initial;
+  --italic-color: initial;
   line-height: var(--homura-code-line-height);
 }
 

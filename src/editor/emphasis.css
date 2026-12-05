@@ -8,17 +8,17 @@ body {
   --italic-color: var(--homura-italic);
 }
 
-.markdown-rendered :is(strong em, em strong),
+.markdown-rendered :is(strong em, em strong):not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strong.cm-em:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-bold, var(--bold-color));
 }
 
-.markdown-rendered mark,
+.markdown-rendered mark:not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-highlight:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-highlight, var(--homura-highlight-ink));
 }
 
-.markdown-rendered :is(del, s),
+.markdown-rendered :is(del, s):not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strikethrough:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-strike, var(--homura-strike));
 }

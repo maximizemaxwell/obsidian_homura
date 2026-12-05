@@ -24,7 +24,8 @@ body.theme-dark {
   --homura-heading-6: #A69EB5;
   --homura-italic: var(--homura-heading-3);
   --homura-strike: #B98294;
-  --homura-code-surface: #110F17;
+  --homura-code-surface: #100E16;
+  --homura-syntax-number: var(--homura-gold);
   --homura-syntax-type: #C4B5EA;
   --homura-syntax-comment: #81778E;
   --homura-syntax-operator: #CFC1E0;
@@ -53,7 +54,8 @@ body.theme-light {
   --homura-heading-6: #6C5A7B;
   --homura-italic: var(--homura-heading-4);
   --homura-strike: #8D4F5D;
-  --homura-code-surface: #F1EBF4;
+  --homura-code-surface: var(--homura-background-secondary);
+  --homura-syntax-number: color-mix(in srgb, var(--homura-gold) 85%, var(--homura-text-normal));
   --homura-syntax-type: #63418D;
   --homura-syntax-comment: #6C6077;
   --homura-syntax-operator: #59496D;
@@ -179,17 +181,17 @@ body {
   --italic-color: var(--homura-italic);
 }
 
-.markdown-rendered :is(strong em, em strong),
+.markdown-rendered :is(strong em, em strong):not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strong.cm-em:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-bold, var(--bold-color));
 }
 
-.markdown-rendered mark,
+.markdown-rendered mark:not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-highlight:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-highlight, var(--homura-highlight-ink));
 }
 
-.markdown-rendered :is(del, s),
+.markdown-rendered :is(del, s):not(pre *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strikethrough:not(.cm-math, .cm-inline-code) {
   color: var(--homura-markdown-strike, var(--homura-strike));
 }
@@ -241,7 +243,7 @@ body {
   --code-punctuation: var(--homura-syntax-operator);
   --code-string: var(--homura-green);
   --code-tag: var(--homura-violet);
-  --code-value: var(--homura-gold);
+  --code-value: var(--homura-syntax-number);
 }
 
 .markdown-rendered pre {
@@ -252,8 +254,8 @@ body {
 .markdown-rendered pre,
 .markdown-rendered pre > code,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
-  --bold-color: inherit;
-  --italic-color: inherit;
+  --bold-color: initial;
+  --italic-color: initial;
   line-height: var(--homura-code-line-height);
 }
 

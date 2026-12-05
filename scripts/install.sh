@@ -32,6 +32,9 @@ for file in "${files[@]}"; do
 done
 
 mkdir -p -- "$target"
+# Serialize concurrent installs without adding a lock file to the theme.
+exec 9<"$target"
+flock -x 9
 staging=$(mktemp -d -- "$target/.install.XXXXXX")
 trap 'rm -f -- "$staging/theme.css" "$staging/manifest.json"; rmdir -- "$staging"' EXIT
 
