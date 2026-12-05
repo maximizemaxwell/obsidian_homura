@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Give English note text a serif font stack that matches the headings in Reading View, Live Preview, and Source Mode.
+
 ## 0.2.0
 
 - Reserve `homura-*` for academic callouts, and keep general bold and strikethrough neutral.

@@ -1,7 +1,8 @@
 body {
   --homura-unicode-math: "STIX Two Math", "DejaVu Sans";
-  --homura-body-font: "STIX Two Text", "Libertinus Serif", "Noto Serif KR", "Noto Serif CJK KR", var(--homura-unicode-math), serif;
-  --homura-heading-font: "STIX Two Text", "Libertinus Serif", "Noto Serif KR", "Noto Serif CJK KR", serif;
+  --homura-text-serif: "STIX Two Text", "Libertinus Serif";
+  --homura-body-font: var(--homura-text-serif), "Noto Serif KR", "Noto Serif CJK KR", var(--homura-unicode-math), serif;
+  --homura-heading-font: var(--homura-text-serif), "Noto Serif KR", "Noto Serif CJK KR", serif;
   --homura-mono-font: "Iosevka", "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", var(--homura-unicode-math), monospace;
   --font-text-theme: var(--homura-body-font);
   --font-monospace-theme: var(--homura-mono-font);
@@ -12,6 +13,13 @@ body {
   --line-height-normal: 1.75;
   --line-height-tight: 1.35;
   --homura-code-line-height: 1.55;
+}
+
+@media screen {
+  /* Prefer the theme's Latin serifs in notes, then use Obsidian's text font stack. */
+  :is(.markdown-source-view, .markdown-preview-view) {
+    --font-text: var(--homura-text-serif), "Noto Serif", "Georgia", "Liberation Serif", var(--font-text-override), var(--font-text-theme), var(--font-default);
+  }
 }
 
 body.is-mobile {
