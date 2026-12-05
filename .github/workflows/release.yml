@@ -1,0 +1,53 @@
+name: Release Homura
+
+"on":
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tagged revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify release inputs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          versions = [
+              json.loads(Path(name).read_text())["version"]
+              for name in ("manifest.json", "package.json")
+          ]
+          if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag):
+              raise SystemExit(f"Invalid release tag: {tag}")
+          if versions != [tag, tag]:
+              raise SystemExit(f"Tag {tag} must match both versions: {versions}")
+          PY
+          ./scripts/build.sh --check
+          python3 tests/check-contrast.py
+
+      - name: Publish the two Obsidian theme assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" manifest.json theme.css \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Homura $GITHUB_REF_NAME" \
+            --generate-notes

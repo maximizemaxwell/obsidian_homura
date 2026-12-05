@@ -1,8 +1,8 @@
 {
-  "name": "homura-obsidian",
-  "version": "0.1.0",
+  "name": "obsidian-homura",
+  "version": "0.2.0",
   "private": true,
-  "description": "Academic CSS theme for Obsidian",
+  "description": "An Obsidian theme with optional academic environments",
   "license": "MIT",
   "scripts": {
     "build": "bash scripts/build.sh",
