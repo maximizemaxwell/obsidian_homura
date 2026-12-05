@@ -19,7 +19,7 @@ CSS의 주요 연결점은 Obsidian이 제공하는 변수다. 공식 변수로 
 | Statement (기본) | 계열 | 본문색 | 계열, 강조 안의 인라인 수식 포함 |
 | Full block | 계열 | 계열 | 계열 |
 
-Full block에서 fenced code는 문법색을 유지한다. 링크 색상, 제목 수준과 표 머리글은 각 요소의 역할을 표시한다. MathJax의 글꼴 및 수식 내부 배치 규칙을 그대로 사용하며, 바깥 컨테이너에서 넓은 수식의 가로 스크롤을 맡는다. Reading View는 코드 블록마다, 편집 화면은 CodeMirror 스크롤 영역에서 긴 코드 줄을 스크롤한다. Live Preview의 활성 줄에서는 Obsidian이 편집용 원문을 표시할 수 있다.
+Full block에서 fenced code는 문법색을 유지한다. 링크에는 탐색용 색상이 유지되며, 제목과 표도 계열 색상을 적용한다. MathJax의 글꼴 및 수식 내부 배치 규칙을 그대로 사용하며, 바깥 컨테이너에서 넓은 수식의 가로 스크롤을 맡는다. Reading View는 코드 블록마다, 편집 화면은 CodeMirror 스크롤 영역에서 긴 코드 줄을 스크롤한다. Live Preview의 활성 줄에서는 Obsidian이 편집용 원문을 표시할 수 있다.
 
 ## Obsidian 화면 점검
 

@@ -80,6 +80,14 @@
     --bold-color: var(--homura-emphasis);
     --italic-color: var(--homura-italic);
     --highlight-background: var(--homura-highlight);
+    --h1-color: var(--homura-heading-1);
+    --h2-color: var(--homura-heading-2);
+    --h3-color: var(--homura-heading-3);
+    --h4-color: var(--homura-heading-4);
+    --h5-color: var(--homura-heading-5);
+    --h6-color: var(--homura-heading-6);
+    --table-header-color: var(--text-normal);
+    --table-text-color: var(--text-normal);
     color: var(--text-normal);
   }
 
@@ -91,6 +99,14 @@
   body.homura-academic-full & > .callout-content {
     --homura-markdown-strike: var(--homura-academic-color);
     --homura-markdown-inline-code: var(--homura-academic-color);
+    --h1-color: var(--homura-academic-color);
+    --h2-color: var(--homura-academic-color);
+    --h3-color: var(--homura-academic-color);
+    --h4-color: var(--homura-academic-color);
+    --h5-color: var(--homura-academic-color);
+    --h6-color: var(--homura-academic-color);
+    --table-header-color: var(--homura-academic-color);
+    --table-text-color: var(--homura-academic-color);
     color: var(--homura-academic-color);
   }
 }
