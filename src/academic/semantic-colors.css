@@ -1,0 +1,27 @@
+body {
+  --homura-foundation: var(--homura-violet);
+  --homura-reasoning: var(--homura-text-normal);
+  --homura-result: var(--homura-rose);
+}
+
+/* The rest of the reserved namespace uses the neutral Reasoning color. */
+.callout[data-callout^="homura-"] {
+  --homura-academic-ink: var(--homura-reasoning);
+}
+
+.callout:is(
+  [data-callout="homura-def"], [data-callout="homura-ax"],
+  [data-callout="homura-asm"], [data-callout="homura-not"],
+  [data-callout="homura-conv"], [data-callout="homura-ex"]
+) {
+  --homura-academic-ink: var(--homura-foundation);
+}
+
+.callout:is(
+  [data-callout="homura-thm"], [data-callout="homura-lem"],
+  [data-callout="homura-prop"], [data-callout="homura-cor"],
+  [data-callout="homura-clm"], [data-callout="homura-conj"],
+  [data-callout="homura-ans"], [data-callout="homura-res"]
+) {
+  --homura-academic-ink: var(--homura-result);
+}

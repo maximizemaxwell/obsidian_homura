@@ -1,0 +1,39 @@
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 {
+  border-block-end: 1px solid var(--background-modifier-border);
+  padding-block-end: 0.16em;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header .cm-formatting-header {
+  color: var(--text-muted);
+}
+
+/* A rendered block widget is distinct from the raw .cm-math source spans. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > div.math-block.cm-embed-block {
+  display: grid;
+  grid-template-columns: minmax(100%, max-content);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: var(--homura-math-spacing);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview :is(.cm-content > div.math-block.cm-embed-block, .markdown-rendered .math-block) > mjx-container {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2 .list-bullet::after {
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1px solid var(--list-marker-color);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3 .list-bullet::after {
+  width: 0.42em;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--list-marker-color);
+}

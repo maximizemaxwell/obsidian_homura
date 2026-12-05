@@ -11,17 +11,23 @@ cd -- "$project"
 
 sources=(
   src/core/palette.css
+  src/core/tokens.css
   src/core/typography.css
   src/core/spacing.css
-  src/editor/headings.css
-  src/editor/emphasis.css
-  src/editor/mathematics.css
-  src/editor/code.css
-  src/editor/callouts.css
-  src/editor/lists.css
-  src/editor/tables.css
-  src/editor/links.css
-  src/editor/properties.css
+  src/markdown/headings.css
+  src/markdown/emphasis.css
+  src/markdown/links.css
+  src/markdown/lists.css
+  src/markdown/tables.css
+  src/markdown/code.css
+  src/markdown/mathematics.css
+  src/editor/live-preview.css
+  src/editor/source-mode.css
+  src/academic/semantic-colors.css
+  src/academic/environments.css
+  src/academic/highlighting-modes.css
+  src/academic/document-layout.css
+  src/workspace/properties.css
   src/workspace/sidebar.css
   src/workspace/tabs.css
   src/workspace/graph.css

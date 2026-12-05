@@ -4,16 +4,14 @@ body {
   --list-indent-editing: 0.85em;
 }
 
-/* Obsidian inserts a collapsible bullet widget into rendered and CM6 lists. */
-.markdown-rendered ul ul > li > .list-bullet::after,
-.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .list-bullet::after {
+/* Obsidian inserts a collapsible bullet widget into rendered lists. */
+.markdown-rendered ul ul > li > .list-bullet::after {
   box-sizing: border-box;
   background-color: transparent;
   border: 1px solid var(--list-marker-color);
 }
 
-.markdown-rendered ul ul ul > li > .list-bullet::after,
-.markdown-source-view.mod-cm6 .HyperMD-list-line-3 .list-bullet::after {
+.markdown-rendered ul ul ul > li > .list-bullet::after {
   width: 0.42em;
   height: 1px;
   border: 0;

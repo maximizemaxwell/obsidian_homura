@@ -1,0 +1,53 @@
+/* Statement is also the default when no Style Settings class is present. */
+.callout[data-callout^="homura-"] {
+  --homura-statement-ink: var(--homura-academic-ink);
+  --homura-primary-math-ink: var(--homura-academic-ink);
+  --homura-prose-ink: var(--text-normal);
+  --homura-statement-fill: color-mix(in srgb, var(--homura-statement-ink) 8%, transparent);
+}
+
+body.homura-academic-title .callout[data-callout^="homura-"] {
+  --homura-statement-ink: var(--text-normal);
+  --homura-primary-math-ink: var(--text-normal);
+  --homura-statement-fill: transparent;
+}
+
+body.homura-academic-full .callout[data-callout^="homura-"] {
+  --homura-prose-ink: var(--homura-academic-ink);
+}
+
+/* A nested callout or note embed can start its own scope. */
+@scope (.callout[data-callout^="homura-"]) to (:scope :is(.callout, .markdown-embed, .internal-embed)) {
+  :scope > .callout-content {
+    color: var(--homura-prose-ink);
+  }
+
+  :scope > .callout-content :is(strong, b, em, i, mark):not(pre *, code *, a *) {
+    color: var(--homura-statement-ink);
+  }
+
+  :scope > .callout-content mark:not(pre *, code *, a *) {
+    background-color: var(--homura-statement-fill);
+  }
+
+  :scope > .callout-content > .math-block {
+    color: var(--homura-primary-math-ink);
+  }
+
+  :scope > .callout-content .math-inline:not(a *) {
+    color: var(--homura-prose-ink);
+  }
+
+  :scope > .callout-content :is(strong, b, em, i, mark) .math-inline:not(a *) {
+    color: var(--homura-statement-ink);
+  }
+
+  :scope > .callout-content td {
+    color: var(--homura-prose-ink);
+  }
+}
+
+/* Scope limits stop selector matching, not inherited text color. */
+:where(body.homura-academic-full .callout[data-callout^="homura-"] > .callout-content :is(.callout, .markdown-embed, .internal-embed)) {
+  color: var(--text-normal);
+}

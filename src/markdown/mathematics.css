@@ -1,0 +1,10 @@
+/* Size and scroll only Obsidian's math wrapper. The intrinsic grid track
+   leaves MathJax in charge of centering and aligning its own output. */
+.markdown-rendered .math-block {
+  display: grid;
+  grid-template-columns: minmax(100%, max-content);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: var(--homura-math-spacing);
+}

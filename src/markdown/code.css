@@ -31,15 +31,9 @@ body {
   line-height: var(--homura-code-line-height);
 }
 
-/* Fenced editor lines scroll with the native CodeMirror scroller. */
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
-  white-space: pre;
-  overflow-wrap: normal;
-}
-
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  color: var(--homura-markdown-inline-code, var(--code-function));
+  color: var(--code-function);
 }
 
 .markdown-rendered pre .token:is(.class-name, .builtin, .type),

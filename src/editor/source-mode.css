@@ -1,0 +1,4 @@
+/* Let CodeMirror control source markers, line wrapping, and folding. */
+.markdown-source-view.mod-cm6:not(.is-live-preview) .cm-line.HyperMD-header .cm-formatting-header {
+  color: var(--text-muted);
+}

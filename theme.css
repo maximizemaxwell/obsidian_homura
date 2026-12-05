@@ -22,10 +22,7 @@ body.theme-dark {
   --homura-heading-4: #C9BFD9;
   --homura-heading-5: #D9D0E4;
   --homura-heading-6: #A69EB5;
-  --homura-italic: var(--homura-heading-3);
-  --homura-strike: #B98294;
   --homura-code-surface: #100E16;
-  --homura-syntax-number: var(--homura-gold);
   --homura-syntax-type: #C4B5EA;
   --homura-syntax-comment: #81778E;
   --homura-syntax-operator: #CFC1E0;
@@ -52,13 +49,21 @@ body.theme-light {
   --homura-heading-4: #68537E;
   --homura-heading-5: #534661;
   --homura-heading-6: #6C5A7B;
-  --homura-italic: var(--homura-heading-4);
-  --homura-strike: #8D4F5D;
   --homura-code-surface: var(--homura-background-secondary);
-  --homura-syntax-number: color-mix(in srgb, var(--homura-gold) 85%, var(--homura-text-normal));
   --homura-syntax-type: #63418D;
   --homura-syntax-comment: #6C6077;
   --homura-syntax-operator: #59496D;
+}
+
+/* src/core/tokens.css */
+body.theme-dark {
+  --homura-italic: var(--homura-heading-3);
+  --homura-syntax-number: var(--homura-gold);
+}
+
+body.theme-light {
+  --homura-italic: var(--homura-heading-4);
+  --homura-syntax-number: color-mix(in srgb, var(--homura-gold) 85%, var(--homura-text-normal));
 }
 
 body:is(.theme-dark, .theme-light) {
@@ -67,13 +72,12 @@ body:is(.theme-dark, .theme-light) {
   --homura-accent-tint: color-mix(in srgb, var(--homura-accent) 12%, transparent);
   --homura-accent-border: color-mix(in srgb, var(--homura-accent) 46%, var(--homura-border));
   --homura-selection: color-mix(in srgb, var(--homura-accent) 23%, transparent);
-  --homura-emphasis: var(--homura-rose);
+  --homura-bold: var(--homura-text-normal);
+  --homura-strike: var(--homura-text-muted);
   --homura-highlight: color-mix(in srgb, var(--homura-gold) 8%, transparent);
   --homura-highlight-ink: color-mix(in srgb, var(--homura-gold) 82%, var(--homura-text-normal));
-  --homura-foundation: var(--homura-violet);
-  --homura-reasoning: var(--homura-text-normal);
-  --homura-result: var(--homura-rose);
 
+  /* Obsidian theme variable bindings. */
   --background-primary: var(--homura-background-primary);
   --background-primary-alt: var(--homura-background-secondary);
   --background-secondary: var(--homura-background-secondary);
@@ -124,16 +128,15 @@ body.is-mobile {
 
 /* src/core/spacing.css */
 body {
-  --file-line-width: 850px;
+  --file-line-width: 780px;
   --heading-spacing: 1.35em;
   --p-spacing: 0.85rem;
   --list-spacing: 0.18em;
   --list-indent: 1.5em;
   --homura-math-spacing: 0.7em;
-  --homura-academic-spacing: 1.15em;
 }
 
-/* src/editor/headings.css */
+/* src/markdown/headings.css */
 body {
   --h1-color: var(--homura-heading-1);
   --h2-color: var(--homura-heading-2);
@@ -161,71 +164,118 @@ body {
   --h6-font: var(--homura-heading-font);
 }
 
-:is(.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1) {
+.markdown-rendered h1 {
   border-block-end: 1px solid var(--background-modifier-border);
   padding-block-end: 0.16em;
 }
 
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-formatting-header {
-  color: var(--text-muted);
-}
-
-/* src/editor/emphasis.css */
+/* src/markdown/emphasis.css */
 body {
-  --blockquote-border-color: var(--homura-foundation);
+  --blockquote-border-color: var(--homura-accent);
   --blockquote-border-thickness: 2px;
 }
 
 :is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-content) {
-  --bold-color: var(--homura-emphasis);
+  --bold-color: var(--homura-bold);
   --italic-color: var(--homura-italic);
 }
 
-.markdown-rendered :is(strong em, em strong):not(pre *),
+.markdown-rendered a {
+  --bold-color: currentColor;
+  --italic-color: currentColor;
+}
+
+.markdown-rendered :is(strong em, em strong):not(pre *, a *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strong.cm-em:not(.cm-math, .cm-inline-code) {
-  color: var(--homura-markdown-bold, var(--bold-color));
+  color: var(--bold-color);
 }
 
-.markdown-rendered mark:not(pre *),
+.markdown-rendered mark:not(pre *, a *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-highlight:not(.cm-math, .cm-inline-code) {
-  color: var(--homura-markdown-highlight, var(--homura-highlight-ink));
+  color: var(--homura-highlight-ink);
 }
 
-.markdown-rendered :is(del, s):not(pre *),
+.markdown-rendered :is(del, s):not(pre *, a *),
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-strikethrough:not(.cm-math, .cm-inline-code) {
-  color: var(--homura-markdown-strike, var(--homura-strike));
+  color: var(--homura-strike);
 }
 
-/* Math uses the local academic mode or the ordinary equation foreground. */
-.markdown-rendered :is(strong, em, mark, del, s) mjx-container {
-  color: var(--homura-math-ink, var(--text-normal));
+/* Prevent prose emphasis from tinting equations in general notes. */
+.markdown-rendered :is(strong, b, em, i, mark, del, s) .math-inline:not(a *) {
+  color: var(--text-normal);
 }
 
-/* src/editor/mathematics.css */
-/* The MathJax wrapper scrolls while the expression retains its natural width. */
-.markdown-rendered .math-block,
-.markdown-source-view.mod-cm6 .math-block {
-  max-inline-size: 100%;
-  min-inline-size: 0;
+/* src/markdown/links.css */
+body {
+  --link-color: var(--homura-accent);
+  --link-color-hover: var(--homura-accent-hover);
+  --link-external-color: var(--homura-blue);
+  --link-external-color-hover: color-mix(in srgb, var(--homura-blue) 84%, var(--homura-text-normal));
+  --link-unresolved-color: var(--homura-text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: currentColor;
+  --tag-color: var(--homura-accent);
+  --tag-color-hover: var(--homura-accent-hover);
+  --tag-background: transparent;
+  --tag-background-hover: var(--homura-accent-tint);
+  --tag-border-color: var(--homura-accent-border);
+  --tag-border-color-hover: var(--homura-accent);
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.12em;
 }
 
-.markdown-rendered mjx-container[display="true"],
-.markdown-source-view.mod-cm6 .math-block > mjx-container {
-  display: block;
-  max-inline-size: 100%;
-  margin-block: var(--homura-math-spacing);
-  padding-block: 0.24em;
-  overflow-x: auto;
+/* src/markdown/lists.css */
+body {
+  --list-marker-color: var(--homura-text-muted);
+  --list-bullet-size: 0.32em;
+  --list-indent-editing: 0.85em;
 }
 
-.markdown-rendered mjx-container[display="true"] > mjx-math,
-.markdown-source-view.mod-cm6 .math-block > mjx-container > mjx-math {
-  display: block;
-  inline-size: max-content;
-  min-inline-size: 100%;
+/* Obsidian inserts a collapsible bullet widget into rendered lists. */
+.markdown-rendered ul ul > li > .list-bullet::after {
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1px solid var(--list-marker-color);
 }
 
-/* src/editor/code.css */
+.markdown-rendered ul ul ul > li > .list-bullet::after {
+  width: 0.42em;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--list-marker-color);
+}
+
+/* Lists rendered without a bullet widget retain a native list marker. */
+.markdown-rendered ul:not(.has-list-bullet) {
+  list-style-type: disc;
+}
+
+.markdown-rendered ul ul:not(.has-list-bullet) {
+  list-style-type: circle;
+}
+
+.markdown-rendered ul ul ul:not(.has-list-bullet) > li::marker {
+  content: "–  ";
+}
+
+/* src/markdown/tables.css */
+body {
+  --table-border-color: var(--homura-border);
+  --table-border-width: 1px;
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-header-border-color: var(--homura-border);
+  --table-header-background: var(--homura-background-secondary);
+  --table-header-color: var(--homura-text-normal);
+  --table-header-weight: 650;
+  --table-cell-vertical-alignment: baseline;
+  --table-line-height: 1.55;
+}
+
+/* src/markdown/code.css */
 body {
   --code-background: var(--homura-code-surface);
   --code-border-color: var(--homura-border);
@@ -259,15 +309,9 @@ body {
   line-height: var(--homura-code-line-height);
 }
 
-/* Fenced editor lines scroll with the native CodeMirror scroller. */
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
-  white-space: pre;
-  overflow-wrap: normal;
-}
-
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) .cm-inline-code {
-  color: var(--homura-markdown-inline-code, var(--code-function));
+  color: var(--code-function);
 }
 
 .markdown-rendered pre .token:is(.class-name, .builtin, .type),
@@ -285,137 +329,52 @@ body {
   color: var(--text-error);
 }
 
-/* src/editor/callouts.css */
-/* Keep the identifier list together so built-in types and their aliases stay native. */
-.callout:is(
-  [data-callout="def"], [data-callout="ax"], [data-callout="asm"],
-  [data-callout="not"], [data-callout="conv"], [data-callout="ex"],
-  [data-callout="pf"], [data-callout="der"], [data-callout="calc"],
-  [data-callout="rmk"], [data-callout="int"], [data-callout="eg"],
-  [data-callout="cex"], [data-callout="sol"], [data-callout="exp"],
-  [data-callout="thm"], [data-callout="lem"], [data-callout="prop"],
-  [data-callout="cor"], [data-callout="clm"], [data-callout="conj"],
-  [data-callout="ans"], [data-callout="res"]
-) {
-  --homura-academic-color: var(--homura-reasoning);
-  border: 0;
-  border-radius: 0;
-  mix-blend-mode: normal;
+/* src/markdown/mathematics.css */
+/* Size and scroll only Obsidian's math wrapper. The intrinsic grid track
+   leaves MathJax in charge of centering and aligning its own output. */
+.markdown-rendered .math-block {
+  display: grid;
+  grid-template-columns: minmax(100%, max-content);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: var(--homura-math-spacing);
+}
+
+/* src/editor/live-preview.css */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 {
+  border-block-end: 1px solid var(--background-modifier-border);
+  padding-block-end: 0.16em;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header .cm-formatting-header {
+  color: var(--text-muted);
+}
+
+/* A rendered block widget is distinct from the raw .cm-math source spans. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > div.math-block.cm-embed-block {
+  display: grid;
+  grid-template-columns: minmax(100%, max-content);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: var(--homura-math-spacing);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview :is(.cm-content > div.math-block.cm-embed-block, .markdown-rendered .math-block) > mjx-container {
+  margin: 0;
   padding: 0;
-  margin-block: var(--homura-academic-spacing);
-  background-color: transparent;
-
-  &:is(
-    [data-callout="def"], [data-callout="ax"], [data-callout="asm"],
-    [data-callout="not"], [data-callout="conv"], [data-callout="ex"]
-  ) {
-    --homura-academic-color: var(--homura-foundation);
-  }
-
-  &:is(
-    [data-callout="thm"], [data-callout="lem"], [data-callout="prop"],
-    [data-callout="cor"], [data-callout="clm"], [data-callout="conj"],
-    [data-callout="ans"], [data-callout="res"]
-  ) {
-    --homura-academic-color: var(--homura-result);
-  }
-
-  & > .callout-title {
-    font-family: var(--homura-heading-font);
-    padding: 0;
-    color: var(--homura-academic-color);
-  }
-
-  & > .callout-title > .callout-title-inner {
-    --callout-title-weight: 650;
-    color: var(--homura-academic-color);
-  }
-
-  & > .callout-title > .callout-icon {
-    display: none;
-  }
-
-  & > .callout-content {
-    --homura-statement-ink: var(--homura-academic-color);
-    --homura-markdown-bold: var(--homura-statement-ink);
-    --homura-markdown-highlight: var(--homura-statement-ink);
-    --homura-markdown-strike: var(--text-normal);
-    --homura-math-ink: var(--homura-statement-ink);
-    --bold-color: var(--homura-statement-ink);
-    --italic-color: var(--homura-statement-ink);
-    --highlight-background: color-mix(in srgb, var(--homura-statement-ink) 8%, transparent);
-    color: var(--text-normal);
-    line-height: var(--line-height-normal);
-    padding: 0;
-    background-color: transparent;
-  }
-
-  & > .callout-content > :first-child {
-    margin-block-start: 0.42em;
-  }
-
-  & > .callout-content > :last-child {
-    margin-block-end: 0;
-  }
-
-  /* Nested native callouts start with the note's ordinary Markdown colors. */
-  & .callout {
-    --homura-markdown-bold: initial;
-    --homura-markdown-highlight: initial;
-    --homura-markdown-strike: initial;
-    --homura-markdown-inline-code: initial;
-    --homura-math-ink: initial;
-    --bold-color: var(--homura-emphasis);
-    --italic-color: var(--homura-italic);
-    --highlight-background: var(--homura-highlight);
-    --h1-color: var(--homura-heading-1);
-    --h2-color: var(--homura-heading-2);
-    --h3-color: var(--homura-heading-3);
-    --h4-color: var(--homura-heading-4);
-    --h5-color: var(--homura-heading-5);
-    --h6-color: var(--homura-heading-6);
-    --table-header-color: var(--text-normal);
-    --table-text-color: var(--text-normal);
-    color: var(--text-normal);
-  }
-
-  body.homura-academic-title & > .callout-content {
-    --homura-statement-ink: var(--text-normal);
-    --highlight-background: transparent;
-  }
-
-  body.homura-academic-full & > .callout-content {
-    --homura-markdown-strike: var(--homura-academic-color);
-    --homura-markdown-inline-code: var(--homura-academic-color);
-    --h1-color: var(--homura-academic-color);
-    --h2-color: var(--homura-academic-color);
-    --h3-color: var(--homura-academic-color);
-    --h4-color: var(--homura-academic-color);
-    --h5-color: var(--homura-academic-color);
-    --h6-color: var(--homura-academic-color);
-    --table-header-color: var(--homura-academic-color);
-    --table-text-color: var(--homura-academic-color);
-    color: var(--homura-academic-color);
-  }
+  overflow: visible;
 }
 
-/* src/editor/lists.css */
-body {
-  --list-marker-color: var(--homura-text-muted);
-  --list-bullet-size: 0.32em;
-  --list-indent-editing: 0.85em;
-}
 
-/* Obsidian inserts a collapsible bullet widget into rendered and CM6 lists. */
-.markdown-rendered ul ul > li > .list-bullet::after,
-.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .list-bullet::after {
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2 .list-bullet::after {
   box-sizing: border-box;
   background-color: transparent;
   border: 1px solid var(--list-marker-color);
 }
 
-.markdown-rendered ul ul ul > li > .list-bullet::after,
-.markdown-source-view.mod-cm6 .HyperMD-list-line-3 .list-bullet::after {
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3 .list-bullet::after {
   width: 0.42em;
   height: 1px;
   border: 0;
@@ -423,55 +382,155 @@ body {
   background-color: var(--list-marker-color);
 }
 
-/* Lists rendered without a bullet widget retain a native list marker. */
-.markdown-rendered ul:not(.has-list-bullet) {
-  list-style-type: disc;
+/* src/editor/source-mode.css */
+/* Let CodeMirror control source markers, line wrapping, and folding. */
+.markdown-source-view.mod-cm6:not(.is-live-preview) .cm-line.HyperMD-header .cm-formatting-header {
+  color: var(--text-muted);
 }
 
-.markdown-rendered ul ul:not(.has-list-bullet) {
-  list-style-type: circle;
-}
-
-.markdown-rendered ul ul ul:not(.has-list-bullet) > li::marker {
-  content: "–  ";
-}
-
-/* src/editor/tables.css */
+/* src/academic/semantic-colors.css */
 body {
-  --table-border-color: var(--homura-border);
-  --table-border-width: 1px;
-  --table-column-first-border-width: 0px;
-  --table-column-last-border-width: 0px;
-  --table-header-border-color: var(--homura-border);
-  --table-header-background: var(--homura-background-secondary);
-  --table-header-color: var(--homura-text-normal);
-  --table-header-weight: 650;
-  --table-cell-vertical-alignment: baseline;
-  --table-line-height: 1.55;
+  --homura-foundation: var(--homura-violet);
+  --homura-reasoning: var(--homura-text-normal);
+  --homura-result: var(--homura-rose);
 }
 
-/* src/editor/links.css */
-body {
-  --link-color: var(--homura-accent);
-  --link-color-hover: var(--homura-accent-hover);
-  --link-external-color: var(--homura-blue);
-  --link-external-color-hover: color-mix(in srgb, var(--homura-blue) 84%, var(--homura-text-normal));
-  --link-unresolved-color: var(--homura-text-muted);
-  --link-unresolved-opacity: 1;
-  --link-unresolved-decoration-style: dashed;
-  --link-unresolved-decoration-color: currentColor;
-  --tag-color: var(--homura-accent);
-  --tag-color-hover: var(--homura-accent-hover);
-  --tag-background: transparent;
-  --tag-background-hover: var(--homura-accent-tint);
-  --tag-border-color: var(--homura-accent-border);
-  --tag-border-color-hover: var(--homura-accent);
-  --tag-border-width: 1px;
-  --tag-padding-x: 0.45em;
-  --tag-padding-y: 0.12em;
+/* The rest of the reserved namespace uses the neutral Reasoning color. */
+.callout[data-callout^="homura-"] {
+  --homura-academic-ink: var(--homura-reasoning);
 }
 
-/* src/editor/properties.css */
+.callout:is(
+  [data-callout="homura-def"], [data-callout="homura-ax"],
+  [data-callout="homura-asm"], [data-callout="homura-not"],
+  [data-callout="homura-conv"], [data-callout="homura-ex"]
+) {
+  --homura-academic-ink: var(--homura-foundation);
+}
+
+.callout:is(
+  [data-callout="homura-thm"], [data-callout="homura-lem"],
+  [data-callout="homura-prop"], [data-callout="homura-cor"],
+  [data-callout="homura-clm"], [data-callout="homura-conj"],
+  [data-callout="homura-ans"], [data-callout="homura-res"]
+) {
+  --homura-academic-ink: var(--homura-result);
+}
+
+/* src/academic/environments.css */
+.callout[data-callout^="homura-"] {
+  --homura-academic-spacing: 1.15em;
+  border: 0;
+  border-radius: 0;
+  mix-blend-mode: normal;
+  padding: var(--homura-academic-block-padding, 0);
+  background-color: transparent;
+}
+
+.callout[data-callout^="homura-"] > .callout-title {
+  font-family: var(--homura-heading-font);
+  color: var(--homura-academic-ink);
+  padding: 0;
+}
+
+.callout[data-callout^="homura-"] > .callout-title > .callout-title-inner {
+  --callout-title-weight: 650;
+  color: inherit;
+}
+
+.callout[data-callout^="homura-"] > .callout-title > .callout-icon {
+  display: none;
+}
+
+.callout[data-callout^="homura-"] > .callout-content {
+  padding: 0;
+  background-color: transparent;
+}
+
+.callout[data-callout^="homura-"] > .callout-content > :first-child {
+  margin-block-start: 0.42em;
+}
+
+.callout[data-callout^="homura-"] > .callout-content > :last-child {
+  margin-block-end: 0;
+}
+
+.markdown-preview-view .callout[data-callout^="homura-"] {
+  margin-block: var(--homura-document-callout-spacing, var(--homura-academic-spacing));
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .callout[data-callout^="homura-"] {
+  /* Preserve the widget's vertical margins. */
+  --homura-academic-block-padding: var(--homura-document-callout-padding, 0.2em) 0;
+}
+
+/* src/academic/highlighting-modes.css */
+/* Statement is also the default when no Style Settings class is present. */
+.callout[data-callout^="homura-"] {
+  --homura-statement-ink: var(--homura-academic-ink);
+  --homura-primary-math-ink: var(--homura-academic-ink);
+  --homura-prose-ink: var(--text-normal);
+  --homura-statement-fill: color-mix(in srgb, var(--homura-statement-ink) 8%, transparent);
+}
+
+body.homura-academic-title .callout[data-callout^="homura-"] {
+  --homura-statement-ink: var(--text-normal);
+  --homura-primary-math-ink: var(--text-normal);
+  --homura-statement-fill: transparent;
+}
+
+body.homura-academic-full .callout[data-callout^="homura-"] {
+  --homura-prose-ink: var(--homura-academic-ink);
+}
+
+/* A nested callout or note embed can start its own scope. */
+@scope (.callout[data-callout^="homura-"]) to (:scope :is(.callout, .markdown-embed, .internal-embed)) {
+  :scope > .callout-content {
+    color: var(--homura-prose-ink);
+  }
+
+  :scope > .callout-content :is(strong, b, em, i, mark):not(pre *, code *, a *) {
+    color: var(--homura-statement-ink);
+  }
+
+  :scope > .callout-content mark:not(pre *, code *, a *) {
+    background-color: var(--homura-statement-fill);
+  }
+
+  :scope > .callout-content > .math-block {
+    color: var(--homura-primary-math-ink);
+  }
+
+  :scope > .callout-content .math-inline:not(a *) {
+    color: var(--homura-prose-ink);
+  }
+
+  :scope > .callout-content :is(strong, b, em, i, mark) .math-inline:not(a *) {
+    color: var(--homura-statement-ink);
+  }
+
+  :scope > .callout-content td {
+    color: var(--homura-prose-ink);
+  }
+}
+
+/* Scope limits stop selector matching, not inherited text color. */
+:where(body.homura-academic-full .callout[data-callout^="homura-"] > .callout-content :is(.callout, .markdown-embed, .internal-embed)) {
+  color: var(--text-normal);
+}
+
+/* src/academic/document-layout.css */
+:is(.markdown-preview-view, .markdown-source-view).homura-academic {
+  --file-line-width: 850px;
+  --line-height-normal: 1.85;
+  --p-spacing: 1.05rem;
+  --heading-spacing: 1.55em;
+  --homura-math-spacing: 0.95em;
+  --homura-document-callout-spacing: 1.45em;
+  --homura-document-callout-padding: 0.38em;
+}
+
+/* src/workspace/properties.css */
 body {
   --metadata-background: var(--homura-background-primary);
   --metadata-divider-color: var(--homura-border);
@@ -561,7 +620,7 @@ body :is(a, button, [role="button"], input, select, textarea, [tabindex]):focus-
 /* src/settings.css */
 /* @settings
 name: Homura
-id: homura
+id: homura-settings
 settings:
   -
     id: homura-academic-highlight

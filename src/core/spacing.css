@@ -1,9 +1,8 @@
 body {
-  --file-line-width: 850px;
+  --file-line-width: 780px;
   --heading-spacing: 1.35em;
   --p-spacing: 0.85rem;
   --list-spacing: 0.18em;
   --list-indent: 1.5em;
   --homura-math-spacing: 0.7em;
-  --homura-academic-spacing: 1.15em;
 }

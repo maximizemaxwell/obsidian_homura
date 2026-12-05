@@ -25,11 +25,7 @@ body {
   --h6-font: var(--homura-heading-font);
 }
 
-:is(.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1) {
+.markdown-rendered h1 {
   border-block-end: 1px solid var(--background-modifier-border);
   padding-block-end: 0.16em;
-}
-
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-formatting-header {
-  color: var(--text-muted);
 }

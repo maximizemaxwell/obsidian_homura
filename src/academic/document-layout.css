@@ -1,0 +1,9 @@
+:is(.markdown-preview-view, .markdown-source-view).homura-academic {
+  --file-line-width: 850px;
+  --line-height-normal: 1.85;
+  --p-spacing: 1.05rem;
+  --heading-spacing: 1.55em;
+  --homura-math-spacing: 0.95em;
+  --homura-document-callout-spacing: 1.45em;
+  --homura-document-callout-padding: 0.38em;
+}
