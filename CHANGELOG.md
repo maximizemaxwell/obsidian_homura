@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Give English note text a serif font stack that matches the headings in Reading View, Live Preview, and Source Mode.
+- Prefer STIX Two Text for headings and English prose on screen and in PDF exports, with STIX Two Math available for directly typed Unicode math symbols.
+- Prefer Iosevka for inline code and code blocks in notes.
 
 ## 0.2.0
 

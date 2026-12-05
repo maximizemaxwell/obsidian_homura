@@ -1,9 +1,13 @@
 body {
-  --homura-unicode-math: "STIX Two Math", "DejaVu Sans";
+  --homura-math-font: "STIX Two Math";
+  --homura-unicode-math: var(--homura-math-font), "DejaVu Sans";
   --homura-text-serif: "STIX Two Text", "Libertinus Serif";
+  --homura-prose-font: var(--homura-text-serif), "Noto Serif", "Georgia", "Liberation Serif", var(--homura-math-font);
   --homura-body-font: var(--homura-text-serif), "Noto Serif KR", "Noto Serif CJK KR", var(--homura-unicode-math), serif;
-  --homura-heading-font: var(--homura-text-serif), "Noto Serif KR", "Noto Serif CJK KR", serif;
-  --homura-mono-font: "Iosevka", "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", var(--homura-unicode-math), monospace;
+  --homura-heading-font: var(--homura-body-font);
+  --homura-code-font: "Iosevka", "JetBrains Mono";
+  --homura-mono-fallback: "DejaVu Sans Mono", "Liberation Mono", var(--homura-unicode-math), monospace;
+  --homura-mono-font: var(--homura-code-font), var(--homura-mono-fallback);
   --font-text-theme: var(--homura-body-font);
   --font-monospace-theme: var(--homura-mono-font);
   --font-interface-theme: "Inter", "Pretendard", "Noto Sans KR", sans-serif;
@@ -15,10 +19,19 @@ body {
   --homura-code-line-height: 1.55;
 }
 
+:is(.markdown-source-view, .markdown-preview-view) {
+  --font-monospace: var(--homura-code-font), var(--font-monospace-override), var(--homura-mono-fallback);
+}
+
 @media screen {
-  /* Prefer the theme's Latin serifs in notes, then use Obsidian's text font stack. */
   :is(.markdown-source-view, .markdown-preview-view) {
-    --font-text: var(--homura-text-serif), "Noto Serif", "Georgia", "Liberation Serif", var(--font-text-override), var(--font-text-theme), var(--font-default);
+    --font-text: var(--homura-prose-font), var(--font-text-override), var(--font-text-theme), var(--font-default);
+  }
+}
+
+@media print {
+  .markdown-preview-view {
+    --font-text: var(--homura-prose-font), var(--font-print);
   }
 }
 
